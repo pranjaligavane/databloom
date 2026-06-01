@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Data Visualizer ✨</title>
+  <meta name="description" content="Drop any CSV file and instantly see beautiful charts, statistics, and data insights with a dreamy pastel design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Decorative background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌸</span>
+        <span class="logo-text">DataBloom</span>
+      </div>
+      <p class="header-tagline">Drop a CSV. Watch it bloom into insights.</p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- UPLOAD SECTION -->
+    <section id="upload-section" class="section">
+      <div class="upload-card" id="drop-zone">
+        <div class="upload-icon">🌷</div>
+        <h2 class="upload-title">Drop your CSV here</h2>
+        <p class="upload-sub">or click to browse your files</p>
+        <input type="file" id="file-input" accept=".csv" hidden />
+        <button class="btn-upload" id="browse-btn">Choose CSV File</button>
+        <p class="upload-hint">💡 Works with any CSV — bank statements, sales data, grades, anything!</p>
+      </div>
+
+      <!-- Sample data button -->
+      <div class="sample-row">
+        <span>No CSV handy?</span>
+        <button class="btn-sample" id="sample-btn">✨ Load Sample Dataset</button>
+      </div>
+    </section>
+
+    <!-- FILE INFO BAR (hidden until file loaded) -->
+    <div id="file-info-bar" class="file-info-bar hidden">
+      <span class="file-badge">📄 <span id="file-name-display">file.csv</span></span>
+      <span class="file-meta"><span id="row-count">0</span> rows · <span id="col-count">0</span> columns</span>
+      <button class="btn-reset" id="reset-btn">✕ Clear</button>
+    </div>
+
+    <!-- RESULTS SECTION (hidden until file loaded) -->
+    <section id="results-section" class="hidden">
+
+      <!-- SUMMARY STATS CARDS -->
+      <div class="section-header">
+        <h2 class="section-title">📊 Dataset Overview</h2>
+        <p class="section-sub">Here's a quick snapshot of your data</p>
+      </div>
+      <div id="summary-cards" class="summary-grid"></div>
+
+      <!-- DATA PREVIEW TABLE -->
+      <div class="section-header" style="margin-top:2.5rem">
+        <h2 class="section-title">👀 Data Preview</h2>
+        <p class="section-sub">First 10 rows of your file</p>
+      </div>
+      <div class="table-wrapper">
+        <table id="data-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- COLUMN ANALYSIS -->
+      <div class="section-header" style="margin-top:2.5rem">
+        <h2 class="section-title">🔍 Column Analysis</h2>
+        <p class="section-sub">Select a column to explore it in depth</p>
+      </div>
+
+      <div class="col-tabs-wrapper">
+        <div id="col-tabs" class="col-tabs"></div>
+      </div>
+
+      <div id="col-analysis-panel" class="col-panel"></div>
+
+      <!-- CHART GALLERY -->
+      <div class="section-header" style="margin-top:2.5rem">
+        <h2 class="section-title">🌈 Chart Gallery</h2>
+        <p class="section-sub">Auto-generated charts for all numeric columns</p>
+      </div>
+      <div id="chart-gallery" class="chart-gallery"></div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with 🌸 by DataBloom &nbsp;·&nbsp; Drop any CSV, watch it bloom</p>
+  </footer>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- PapaParse -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
